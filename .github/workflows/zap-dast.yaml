@@ -27,20 +27,20 @@ jobs:
 
       - name: Print Alert Summary
         run: |
-          high=$(jq '[.site[].alerts[] | select(.riskcode=="3")] | length' report_json.json)
+          Medium=$(jq '[.site[].alerts[] | select(.riskcode=="3")] | length' report_json.json)
           medium=$(jq '[.site[].alerts[] | select(.riskcode=="2")] | length' report_json.json)
           low=$(jq '[.site[].alerts[] | select(.riskcode=="1")] | length' report_json.json)
           info=$(jq '[.site[].alerts[] | select(.riskcode=="0")] | length' report_json.json)
-          echo "High: $high"
+          echo "Medium: $Medium"
           echo "Medium: $medium"
           echo "Low: $low"
           echo "Informational: $info"
 
-      - name: Fail Pipeline if High Risk
+      - name: Fail Pipeline if Medium Risk
         run: |
-          high=$(jq '[.site[].alerts[] | select(.riskcode=="3")] | length' report_json.json)
-          if [ "$high" -gt 0 ]; then
-            echo "❌ High severity alerts found — blocking pipeline"
+          Medium=$(jq '[.site[].alerts[] | select(.riskcode=="2")] | length' report_json.json)
+          if [ "$Medium" -gt 0 ]; then
+            echo "❌ Medium severity alerts found — blocking pipeline"
             exit 1
           fi
           echo "✅ No high severity issues"
